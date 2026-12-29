@@ -14,6 +14,29 @@
     padding: 32px 20px 64px;
     color: #1b1b1b;
   }
+  .tab-bar {
+    display: flex;
+    gap: 0;
+    border: 1px solid #1b1b1b;
+    margin-bottom: 1.5rem;
+  }
+  .tab-bar button {
+    border: none;
+    background: #fff;
+    border-right: 1px solid #1b1b1b;
+    padding: 0.4rem 1rem;
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: #1b1b1b;
+  }
+  .tab-bar button:last-child {
+    border-right: none;
+  }
+  .tab-bar button.active {
+    background: #1b1b1b;
+    color: #fff;
+  }
   h1 {
     font-size: 1.45rem;
     margin: 0 0 0.5rem;
@@ -50,6 +73,11 @@
 </head>
 <body>
 <h1>현황판 — 소상공인 영업 자동화</h1>
+
+<div class="tab-bar">
+  <button class="active">전체</button>
+  <button>일주일 회고</button>
+</div>
 
 <h2>1. 과제 한 줄</h2>
 <p>소상공인 영업 자동화 미리보기 화면 — 담당: 서준혁 · 2026-12-28 기준</p>
@@ -110,7 +138,7 @@
     <tr>
       <td>Day 6: 발표</td>
       <td>발표 진행을 확인</td>
-      <td>예정</td>
+      <td>완료</td>
     </tr>
   </tbody>
 </table>
@@ -151,48 +179,11 @@
   <li><a href="https://pawoonai-ai.github.io/my-agent/">공개 주소</a></li>
   <li><a href="https://pawoonai-ai.github.io/my-agent/app/">결과 화면</a></li>
 </ul>
-<h2>6. 오늘 한 일</h2>
-<table>
-  <thead>
-    <tr>
-      <th scope="col">작업</th>
-      <th scope="col">상태</th>
-      <th scope="col">결과물</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1. 고정 입력 준비</td>
-      <td>완료 (검토 완료)</td>
-      <td>sample/input-1.txt, work/review.md</td>
-    </tr>
-    <tr>
-      <td>2. 입력 검증</td>
-      <td>완료 (검토 완료)</td>
-      <td>work/2-validation.md, work/2-review.md</td>
-    </tr>
-    <tr>
-      <td>3. 문구 조립과 미리보기 표시</td>
-      <td>완료 (검토 완료)</td>
-      <td>work/3-logic.md, work/3-review.md</td>
-    </tr>
-    <tr>
-      <td>4. app/index.html 통합</td>
-      <td>완료 (검토 완료)</td>
-      <td>app/index.html, work/4-review.md</td>
-    </tr>
-    <tr>
-      <td>메일 분류 (별도 작업)</td>
-      <td>완료 · V06 재확인 필요</td>
-      <td>mail-eval/run1.csv, run2.csv, valid_run.csv</td>
-    </tr>
-    <tr>
-      <td>5. 발표 자료 만들기</td>
-      <td>완료 (1280×720과 1920×1080 확인)</td>
-      <td>talk/intro.html, talk/roadmap.html</td>
-    </tr>
-  </tbody>
-</table>
-<p>메일 분류는 train.csv 12통을 기본 분류(run1)한 뒤 회사 규칙 3개를 적용해 다시 분류했고(run2), valid.csv 8통을 분류해 valid_run에 저장했어요. 규칙 3을 "파손된 상품 사진을 보낸 메일은 물류팀이고 긴급도는 긴급"으로 좁히는 수정안이 제시됐는데, valid_run.csv는 고치기 전 기준이라 V06(노트 접힘)이 물류팀·긴급으로 남아 있어요. V06은 사진이 언급되지 않아 기본 담당·보통으로 돌아가는 것이 맞아요.</p>
+<h2>6. 일주일 회고</h2>
+<ul>
+  <li>처음 계획과 결과의 차이 : 대시보드가 있고, 진행여부 파악 가능한 대시보드 제작을 하려 했으나 거기까지 자동화 및 구현 못했다.</li>
+  <li>남은 한계 : 고객 db 인식 오류 검증 필요</li>
+  <li>2주차에 가져갈 것 : 실제 내가 쓰면서 고도화</li>
+</ul>
 </body>
 </html>
